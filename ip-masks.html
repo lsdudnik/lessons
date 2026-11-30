@@ -114,7 +114,7 @@ const LEG='<div class="leg"><b class="a">сетевая часть</b><b class="
 
 const S=[];
 S.push({t:'Куда отправляются данные',x:'Каждый пакет несёт адрес получателя. Устройство читает его и решает: «это мне» или «это не мне».',
-r(v,ok){v.innerHTML=`<div class="pkt">✉ пакет → 192.168.1.20</div><div class="pcs">${[['💻','Ноутбук','192.168.1.10'],['🖨','Принтер','192.168.1.20'],['📱','Телефон','192.168.1.30']].map(([i,n,a])=>`<button class="pc" data-a="${a}"><span>${i}</span>${n}<code>${a}</code></button>`).join('')}</div><p class="task">Кто примет пакет? Нажми на устройство.</p><div class="fb"></div>`;
+r(v,ok){v.innerHTML=`<div class="pkt">✉️ пакет → 192.168.1.20</div><div class="pcs">${[['💻','Ноутбук','192.168.1.10'],['🖨','Принтер','192.168.1.20'],['📱','Телефон','192.168.1.30']].map(([i,n,a])=>`<button class="pc" data-a="${a}"><span>${i}</span>${n}<code>${a}</code></button>`).join('')}</div><p class="task">Кто примет пакет? Нажми на устройство.</p><div class="fb"></div>`;
  const fb=$('.fb',v);v.onclick=e=>{const b=e.target.closest('.pc');if(!b||v.dataset.d)return;
   if(b.dataset.a==='192.168.1.20'){b.classList.add('ok');v.dataset.d=1;setfb(fb,1,'Адрес получателя совпал с адресом принтера — он забирает пакет. Остальные устройства пакет игнорируют.');ok()}
   else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');setfb(fb,0,'Адрес на пакете не совпадает с адресом этого устройства — оно пакет отбросит.')}}}});

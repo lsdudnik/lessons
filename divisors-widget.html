@@ -26,19 +26,19 @@ body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1p
 .empty{color:var(--soft);font-size:var(--fs-s)}
 @media(max-width:640px){.cols{grid-template-columns:1fr}.pan{min-height:200px}}
 </style></head><body>
-<div class="top"><input id="n" inputmode="numeric" autocomplete="off" placeholder="число" autofocus><span id="msg">Введи целое число от 1 до 1 000 000</span></div>
+<div class="top"><input id="n" inputmode="numeric" autocomplete="off" placeholder="число" autofocus><span id="msg">Введи целое число от 1 до 100 000 000</span></div>
 <div class="cols">
  <div class="pan"><h2>Делители <span id="cd"></span></h2><div class="body"><div class="chips" id="dv"><span class="empty">пока пусто</span></div><div class="note" id="nd"></div></div></div>
  <div class="pan"><h2>Простые множители <span id="cf"></span></h2><div class="body"><div class="chips" id="fc"><span class="empty">пока пусто</span></div><div class="pw" id="pw"></div><div class="note" id="nf"></div></div></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),MAXN=10**6;
+const $=s=>document.querySelector(s),MAXN=10**8;
 function calc(){
   const raw=$('#n').value.replace(/\s/g,''),m=$('#msg');
   const clear=()=>{['dv','fc'].forEach(i=>$('#'+i).innerHTML='<span class="empty">пока пусто</span>');['cd','cf','pw','nd','nf'].forEach(i=>$('#'+i).textContent='')};
-  if(raw===''){m.className='';m.textContent='Введи целое число от 1 до 1 000 000';clear();return}
+  if(raw===''){m.className='';m.textContent='Введи целое число от 1 до 100 000 000';clear();return}
   const n=+raw;
-  if(!/^\d+$/.test(raw)||n<1||n>MAXN){m.className='err';m.textContent='Нужно целое число от 1 до 1 000 000';clear();return}
+  if(!/^\d+$/.test(raw)||n<1||n>MAXN){m.className='err';m.textContent='Нужно целое число от 1 до 100 000 000';clear();return}
   m.className='';m.textContent='';
   const f=[];let r=n;
   for(let p=2;p*p<=r;p++)while(r%p===0){f.push(p);r/=p}

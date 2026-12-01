@@ -105,18 +105,50 @@ h1{
 .cols-3{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
+  gap:10px;
   align-items:start;
 }
 .cols-2{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
+  gap:12px;
   align-items:start;
 }
-@media (max-width:860px){
-  .cols-3{grid-template-columns:1fr}
-  .cols-2{grid-template-columns:1fr}
+@media (max-width:640px){
+  body{padding:10px 10px 28px}
+  h1{font-size:18px}
+  .controls{gap:6px;font-size:11.5px}
+  .legend{gap:8px;font-size:11px}
+  .btn-pill{padding:4px 9px;font-size:11.5px}
+  .cols-3{gap:7px}
+  .cols-2{gap:8px}
+  .col-head{
+    font-size:10px;
+    letter-spacing:.03em;
+    padding:5px 6px;
+    margin-bottom:7px;
+  }
+  .stack{gap:6px}
+  .bubble{border-width:1.5px;border-radius:14px}
+  .bubble.open{border-radius:14px}
+  .b-head{padding:7px 8px;gap:4px;flex-wrap:wrap}
+  .b-title{font-size:13.5px}
+  .b-gloss{font-size:10px;line-height:1.25}
+  .tag{font-size:9px;padding:2px 5px}
+  .b-body{padding:2px 8px 9px}
+  .form-row{padding:3px 4px;font-size:12px;gap:4px}
+  .pron{min-width:34px;font-size:10.5px}
+  .phrase-item{padding:5px 7px;border-radius:8px}
+  .ph-es{font-size:12px}
+  .ph-ru{font-size:11px}
+  .ph-note{font-size:10px}
+  .note,.ex{font-size:11px;padding:5px 7px}
+  .ex span{font-size:10px}
+  .btn-say{font-size:11px;padding:4px 8px}
+  .mini-hint{font-size:10px}
+  .sec-title{font-size:14px}
+  .sec-title small{font-size:11px}
+  hr.sep{margin:16px 0 12px}
 }
 
 .col-head{
